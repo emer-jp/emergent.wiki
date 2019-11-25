@@ -1,13 +1,11 @@
-# Go emergent Design
+# Go版エマージェントのデザイン
 
 * _エマージェント_ はプログラムを実行ファイルにコンパイルすることで作動します。これは， C++ 版のエマージェントとは大きく異る点です。C++版エマージェントでは，単一のまとまったプログラムであらゆる組み込み式の機能を実現されるようになっていました。Go版では，よりスペシフィックな目標を達成するために，よりスペシフィックなコードを書くという常識的なアプローチを採用しています。それによって，より柔軟で，利用者個人がモデルをコントロールできる余地をもたせました。
   * 独自のシミュレーションを作成するには，まず`examples/leabra25ra/ra25.go`のサンプルコード（あるいは自分のシミュレーションに適した他のサンプルコード）から始めるのが良いでしょう。それを自分のレポジトリにコピーしていじってみてください。
 
+* `エマージェント`のリポジトリは，生物学的な知見に基づく神経ネットワークの実装をサポートするパッケージのコレクションを含んでいます。mainパッケージは`emer`であり，ニューラルネットワークの最小限のインターフェイスを提供しています。`etalbe``etable.Table`のデータ構造（C++版ではDataTableという名前）は`emer`のプロジェクトの中の別のリポジトリに入っています。そこには`emer`インターフェイスを実装する`leabra`のような固有のアルゴリズムもあります。
 
-
-
-
-    The emergent repository contains a collection of packages supporting the implementation of biologically-based neural networks. The main package is emer which specifies a minimal abstract interface for a neural network. The etable etable.Table data structure (DataTable in C++) is in a separate repository under the overall emer project umbrella, as are specific algorithms such as leabra which implement the emer interface.
+* Goは機能・・・（翻訳中）・・・
 
     Go uses interfaces to represent abstract collections of functionality (i.e., sets of methods). The emer package provides a set of interfaces for each structural level (e.g., emer.Layer etc) -- any given specific layer must implement all of these methods, and the structural containers (e.g., the list of layers in a network) are lists of these interfaces. An interface is implicitly a pointer to an actual concrete object that implements the interface. Thus, we typically need to convert this interface into the pointer to the actual concrete type, as in:
 
