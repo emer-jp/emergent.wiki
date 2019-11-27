@@ -1,8 +1,11 @@
+[Prjn](https://godoc.org/github.com/emer/emergent/emer#Prjn) は2つの [レイヤー](https://godoc.org/github.com/emer/emergent/emer#Layer) につながっています。投射パターンについての情報は，[prjn パッケージの doc](https://godoc.org/github.com/emer/emergent/prjn) を参照してください。
+Prjnは，すべての接続（`Synapsyes`）の情報を保持している。また，受信側である`RecvLay()`と送信側である`SendLay()`の内部での接続関係についてのインデックスも保持している。
+接続のパターンは，`Pattern()`の中にあり，それは`prjn.Pattern`に固有のものの一つである。`prjn.Pattern`は，ユニット間の接続が全接続（`Full connectivity`）あるいは一対一接続（`OneToOne connectivity`）などのような接続の固有パターンを計算している。
+
+# Accessing an existing Prjn
+
+
 （翻訳中）
-
-A Prjn connects two Layers (links to Go docs). See prjn package docs for information about the projection patterns.
-
-The Prjn holds all of the connections (Synapses) and also the indexes that determine who is connected to who within the RecvLay() receiver and SendLay() sender.
 
 The pattern of connectivity is in the Pattern() which is a specific instance of the interface prjn.Pattern, that computes a specific pattern of connectivity such as Full connectivity, or OneToOne connectivity between units, etc.
 Accessing an existing Prjn
