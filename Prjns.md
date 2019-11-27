@@ -2,15 +2,18 @@
 Prjnは，すべての接続（`Synapsyes`）の情報を保持している。また，受信側である`RecvLay()`と送信側である`SendLay()`の内部での接続関係についてのインデックスも保持している。
 接続のパターンは，`Pattern()`の中にあり，それは`prjn.Pattern`に固有のものの一つである。`prjn.Pattern`は，ユニット間の接続が全接続（`Full connectivity`）あるいは一対一接続（`OneToOne connectivity`）などのような接続の固有パターンを計算している。
 
-# Accessing an existing Prjn
+# 既存のPrjnへのアクセス
+与えられた`recv`層について，`Sender`と呼ばれる層からの投射を見つけるためには以下のこをを行ってください（leabraタイプを想定しています）。
+
+```
+pj := recv.RcvPrjns.SendName("Sender").(*leabra.Prjn)
+```
 
 
 （翻訳中）
 
-The pattern of connectivity is in the Pattern() which is a specific instance of the interface prjn.Pattern, that computes a specific pattern of connectivity such as Full connectivity, or OneToOne connectivity between units, etc.
-Accessing an existing Prjn
-
 For a given recv Layer, to find the projection from a layer named Sender, do this (assuming a leabra type):
+
 
 pj := recv.RcvPrjns.SendName("Sender").(*leabra.Prjn)
 
